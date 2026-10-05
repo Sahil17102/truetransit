@@ -418,6 +418,14 @@ export async function toggleUserTeamMemberStatus(userId, memberId, isActive) {
   return response.data
 }
 
+export async function updateUserTeamMemberPermissions(userId, memberId, moduleAccess) {
+  const response = await api.patch(
+    `/admin/users/${userId}/team-members/${memberId}/permissions`,
+    { moduleAccess },
+  )
+  return response.data
+}
+
 export async function deleteUserTeamMember(userId, memberId) {
   const response = await api.delete(`/admin/users/${userId}/team-members/${memberId}`)
   return response.data

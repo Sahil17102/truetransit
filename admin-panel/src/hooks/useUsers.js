@@ -9,6 +9,7 @@ import {
   fetchUsersWithRoleUser,
   searchSellers,
   toggleUserTeamMemberStatus,
+  updateUserTeamMemberPermissions,
   updateUserApproval,
 } from 'services/user.service'
 
@@ -131,6 +132,18 @@ export function useToggleTeamMemberStatusMutation() {
   return useMutation({
     mutationFn: ({ userId, memberId, isActive }) =>
       toggleUserTeamMemberStatus(userId, memberId, isActive),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['user-team-members'] })
+    },
+  })
+}
+
+export function useUpdateTeamMemberPermissionsMutation() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ userId, memberId, moduleAccess }) =>
+      updateUserTeamMemberPermissions(userId, memberId, moduleAccess),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user-team-members'] })
     },
