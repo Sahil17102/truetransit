@@ -21,7 +21,7 @@ export const brandIdentity = {
   shortName: 'TrueTransit',
   tagline: 'Transit You Can Trust.',
   supportEmail: 'Hello@truetransitmobility.com',
-  supportPhone: '+91 7416582587',
+  supportPhone: '+91 8069328849',
   supportAddress: '6th floor, The District, Financial District, Hyderabad, Nanakramguda, Telangana 500032',
   logoPath: '/truetransit-logo-transparent.png?v=original-20260901',
 }
