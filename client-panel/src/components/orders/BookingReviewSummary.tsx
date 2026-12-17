@@ -100,7 +100,14 @@ const BookingReviewSummary = ({
     getValue('state'),
     deliveryPincode,
   )
-  const shippingCharges = Number(getValue('shippingCharges') || 0)
+  // The seller-facing courier rate is kept separately from customer shipping
+  // charges. Once a courier is selected, Booking Review must show the same
+  // validated rate used for the wallet debit and booking payload; falling back
+  // to shippingCharges preserves the pre-selection/customer-facing view.
+  const configuredSellerRate = Number(getValue('forwardCharges') || 0)
+  const shippingCharges = configuredSellerRate > 0
+    ? configuredSellerRate
+    : Number(getValue('shippingCharges') || 0)
   const transactionFee = Number(getValue('transactionFee') || 0)
   const giftWrap = Number(getValue('giftWrap') || 0)
   const discount = Number(getValue('discount') || 0)
