@@ -224,7 +224,7 @@ function RouteAssetRecovery() {
 }
 
 function RootRoute() {
-  return <Navigate to="/login" replace />
+  return <TrueTransitLanding />
 }
 
 function RoutedApp() {
@@ -244,7 +244,7 @@ function RoutedApp() {
           <Routes location={location}>
           {/* public */}
           <Route path="/" element={<RootRoute />} />
-          <Route path="/landing" element={<Navigate to="/" replace />} />
+          <Route path="/landing" element={<TrueTransitLanding />} />
           <Route path="/platform" element={<Navigate to="/integrations" replace />} />
           <Route path="/integrations" element={<TrueTransitLanding />} />
           <Route path="/integrations/sales-channels" element={<TrueTransitLanding />} />
