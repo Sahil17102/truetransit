@@ -21,7 +21,8 @@ const B2CPricingManagement = () => {
               B2C Pricing Management
             </Text>
             <Text mt={1} fontSize="sm" color={adminUi.muted}>
-              Configure Delhivery Surface and Express rate cards for every B2C zone.
+              Configure each enabled courier's seller rate card for every B2C zone. Direct
+              Shadowfax and iThink Shadowfax are managed as separate courier/provider entries.
             </Text>
           </Box>
 
