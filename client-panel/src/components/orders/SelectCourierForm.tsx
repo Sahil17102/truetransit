@@ -432,12 +432,14 @@ export const SelectCourierForm = ({
     }
   }
   const getSellerFreightCharge = (courier: (typeof availableCouriers)[number]) => {
+    if (courier?.is_bookable === false) return 0
     const directFreight = toChargeNumber(courier?.seller_freight_charge ?? courier?.final_freight_charge)
     if (directFreight > 0) return directFreight
     if (shipment_type === 'b2b') return getB2BAuthoritativeCharge(courier)
     return getCourierFreightCharge(courier) + getCourierProviderCost(courier)
   }
   const getFinalCourierCharge = (courier: (typeof availableCouriers)[number]) => {
+    if (courier?.is_bookable === false) return 0
     const directFinal = toChargeNumber(courier?.final_courier_charge)
     if (directFinal > 0) return directFinal
     if (shipment_type === 'b2b') return getB2BAuthoritativeCharge(courier)
@@ -747,6 +749,9 @@ export const SelectCourierForm = ({
               const finalCourierCharge = getFinalCourierCharge(courier)
               const isBookable = courier?.is_bookable !== false
               const finalChargeLabel = isBookable ? formatCurrency(finalCourierCharge) : 'Unavailable'
+              const unavailableLabel = courier?.unavailable_reason?.toLowerCase().includes('admin seller rate')
+                ? 'Rate not configured'
+                : 'Live rate unavailable'
               const b2bRateBreakdown =
                 shipment_type === 'b2b' ? getB2BRateBreakdown(courier) : null
 
@@ -933,7 +938,7 @@ export const SelectCourierForm = ({
                         <Chip size="small" variant="outlined" color="error" label="COD N/A" />
                       )}
                       {!isBookable && (
-                        <Chip size="small" variant="outlined" color="warning" label="Live rate unavailable" />
+                        <Chip size="small" variant="outlined" color="warning" label={unavailableLabel} />
                       )}
                     </Stack>
 
